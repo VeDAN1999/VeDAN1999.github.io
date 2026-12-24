@@ -27,8 +27,8 @@ Unlike the cubic there is a second well to escape *to*, and that changes the pic
 
 | | Saddle | Path | Separation of the two kinks | Contribution |
 |---|---|---|---|---|
-| 1 | Double instanton | well to the next well, real | $\theta^*$, real | $+\Gamma_K\,t$ |
-| 2 | Instanton and anti-instanton (complex bounce) | well back to the same well, through infinity | $\theta^* \pm i\pi/\omega$ | $-\Gamma_K\,t$ |
+| 1 | Double instanton | well to the next well, real | $\theta^{\ast}$, real | $+\Gamma_K\,t$ |
+| 2 | Instanton and anti-instanton (complex bounce) | well back to the same well, through infinity | $\theta^{\ast} \pm i\pi/\omega$ | $-\Gamma_K\,t$ |
 | 3 | Real bounce | barrier back to the barrier, real | $\theta'$, real | none without $D \to -D$ |
 
 The first two are the same pair of kinks with a real and a complex separation, and together they are the gain and the loss terms of the master equation for hopping along the lattice of wells. The third is the saddle the older literature used, and it fails here as it does in the cubic.
@@ -104,16 +104,16 @@ which runs from a well ($K = 0$) to the barrier ($K = 2\pi a$) as $u$ goes from 
 All three saddles are exact pairs of kinks. With
 
 $$
-\omega = a\kappa, \quad \kappa = \sqrt{1+\delta^2}, \qquad \omega' = a\kappa', \quad \kappa' = \sqrt{1-\delta^2}, \qquad \sinh\frac{\omega\theta^*}{2} = \frac1\delta, \qquad \sinh\frac{\omega'\theta'}{2} = \frac{\kappa'}{\delta},
+\omega = a\kappa, \quad \kappa = \sqrt{1+\delta^2}, \qquad \omega' = a\kappa', \quad \kappa' = \sqrt{1-\delta^2}, \qquad \sinh\frac{\omega\theta^{\ast}}{2} = \frac1\delta, \qquad \sinh\frac{\omega'\theta'}{2} = \frac{\kappa'}{\delta},
 $$
 
-so that $\theta^* = \omega^{-1}\log(16a^3/D) + O(D)$ and likewise $\theta'$, they are
+so that $\theta^{\ast} = \omega^{-1}\log(16a^3/D) + O(D)$ and likewise $\theta'$, they are
 
 $$
 \boxed{\;
 \begin{aligned}
-\textbf{1. Double instanton:}\quad & x = K\big(\omega(t + \tfrac12\theta)\big) + K\big(\omega(t - \tfrac12\theta)\big), && \theta = \theta^* \\[4pt]
-\textbf{2. Complex bounce:}\quad & z = K\big(\omega(t + \tfrac12\theta)\big) - K\big(\omega(t - \tfrac12\theta)\big), && \theta = \theta^* \pm \frac{i\pi}{\omega} \\[4pt]
+\textbf{1. Double instanton:}\quad & x = K\big(\omega(t + \tfrac12\theta)\big) + K\big(\omega(t - \tfrac12\theta)\big), && \theta = \theta^{\ast} \\[4pt]
+\textbf{2. Complex bounce:}\quad & z = K\big(\omega(t + \tfrac12\theta)\big) - K\big(\omega(t - \tfrac12\theta)\big), && \theta = \theta^{\ast} \pm \frac{i\pi}{\omega} \\[4pt]
 \textbf{3. Real bounce:}\quad & x = 2\pi a - \Big[K\big(\omega'(t + \tfrac12\theta')\big) - K\big(\omega'(t - \tfrac12\theta')\big)\Big], && \theta' \text{ real}
 \end{aligned}\;}
 $$
@@ -125,7 +125,7 @@ A kink plus a kink climbs from the well, crosses the barrier and carries on to t
 $$
 \boxed{\;
 \begin{aligned}
-\textbf{1 and 2:}\quad & \cos\frac{x}{2a} = 1 - \kappa\Big[\tanh\omega\big(t + \tfrac12\theta\big) - \tanh\omega\big(t - \tfrac12\theta\big)\Big], \qquad \theta = \theta^* \ \text{ or } \ \theta^* \pm \frac{i\pi}{\omega} \\[4pt]
+\textbf{1 and 2:}\quad & \cos\frac{x}{2a} = 1 - \kappa\Big[\tanh\omega\big(t + \tfrac12\theta\big) - \tanh\omega\big(t - \tfrac12\theta\big)\Big], \qquad \theta = \theta^{\ast} \ \text{ or } \ \theta^{\ast} \pm \frac{i\pi}{\omega} \\[4pt]
 \textbf{3:}\quad & \cos\frac{x}{2a} = -1 + \kappa'\Big[\tanh\omega'\big(t + \tfrac12\theta'\big) - \tanh\omega'\big(t - \tfrac12\theta'\big)\Big]
 \end{aligned}\;}
 $$
@@ -133,10 +133,10 @@ $$
 This is the form of the cubic's instanton and anti-instanton pair, $-1 - \tanh(\tau - \theta/2) + \tanh(\tau + \theta/2)$, with one change: the amplitude is $\kappa$ and the rate is $\omega$, both of which tend to their $D = 0$ values. In this variable the double instanton and the complex bounce are *one formula*. Shifting $\theta$ by $\pm i\pi/\omega$ shifts each argument by $\pm i\pi/2$, which turns $\tanh$ into $\coth$:
 
 $$
-\cos\frac{z}{2a} = 1 - \kappa\Big[\coth\omega\big(t + \tfrac12\theta^*\big) - \coth\omega\big(t - \tfrac12\theta^*\big)\Big] .
+\cos\frac{z}{2a} = 1 - \kappa\Big[\coth\omega\big(t + \tfrac12\theta^{\ast}\big) - \coth\omega\big(t - \tfrac12\theta^{\ast}\big)\Big] .
 $$
 
-It is real for real $t$, and it has poles at $t = \mp\tfrac12\theta^*$: the path goes through infinity twice.
+It is real for real $t$, and it has poles at $t = \mp\tfrac12\theta^{\ast}$: the path goes through infinity twice.
 
 ![The three saddles of the sine-Gordon potential. Top row: x(t) for the double instanton, the complex bounce (real and imaginary parts) and the real bounce. Bottom row: cos(x/2a), with the two tanh or coth profiles that add up to it.](/assets/img/sg-three-saddles.png)
 
@@ -150,13 +150,13 @@ $$
 \cos\frac{x}{4a} = -\frac{\delta\sinh(\omega t)}{\sqrt{1 + \delta^2\cosh^2(\omega t)}}, \qquad\text{that is}\qquad x = 2\pi a + 4a\arctan\frac{\delta\sinh\omega t}{\kappa} ,
 $$
 
-which runs from the well $x = 0$ at $t = -\infty$ through the barrier at $t = 0$ to the next well $x = 4\pi a$ at $t = +\infty$. It is real, it has no turning point, and it is a kink followed by a kink: the first climbs with the help of the noise, the second runs down the far side for free. The stay near the barrier top lasts $\theta^* \approx \omega^{-1}\log(16a^3/D)$. As $D \to 0$ it tends to the classical double kink of the untilted problem.
+which runs from the well $x = 0$ at $t = -\infty$ through the barrier at $t = 0$ to the next well $x = 4\pi a$ at $t = +\infty$. It is real, it has no turning point, and it is a kink followed by a kink: the first climbs with the help of the noise, the second runs down the far side for free. The stay near the barrier top lasts $\theta^{\ast} \approx \omega^{-1}\log(16a^3/D)$. As $D \to 0$ it tends to the classical double kink of the untilted problem.
 
 Nothing goes wrong for this saddle. Its action is real, its fluctuation determinant is positive, its two kinks repel, and the integral over their separation converges on the real axis (§8). It gives Kramers' rate with a plus sign.
 
 ## 6. Case 2: the instanton and anti-instanton, the complex bounce
 
-Now ask for a path that climbs and comes back to the same well. With a real separation the kink and the anti-kink attract, and there is no solution. With $\theta = \theta^* \pm i\pi/\omega$, equivalently $t_0 = \pm i\pi/2\omega$ in §2, there is:
+Now ask for a path that climbs and comes back to the same well. With a real separation the kink and the anti-kink attract, and there is no solution. With $\theta = \theta^{\ast} \pm i\pi/\omega$, equivalently $t_0 = \pm i\pi/2\omega$ in §2, there is:
 
 $$
 \cos\frac{x}{4a} = \frac{\delta\cosh(\omega t)}{\sqrt{\delta^2\sinh^2(\omega t) - 1}}, \qquad\text{that is}\qquad z = 4a\arctan\frac{\pm i\,\kappa}{\delta\cosh\omega t} .
@@ -165,7 +165,7 @@ $$
 This is the complex bounce, and it does something the cubic one does not. The denominator vanishes at
 
 $$
-\omega t = \pm\,\mathrm{arsinh}\frac{1}{\delta} = \pm\tfrac12\omega\theta^* \equiv \pm\,\omega s_1, \qquad s_1 = \frac{1}{2\omega}\ln\frac{16a^3}{D} + O(D),
+\omega t = \pm\,\mathrm{arsinh}\frac{1}{\delta} = \pm\tfrac12\omega\theta^{\ast} \equiv \pm\,\omega s_1, \qquad s_1 = \frac{1}{2\omega}\ln\frac{16a^3}{D} + O(D),
 $$
 
 so $\cos y$ has simple poles at two real times, and $y(t)$ itself goes to complex infinity there. Reading the formula from left to right in $t$:
@@ -176,7 +176,7 @@ so $\cos y$ has simple poles at two real times, and $y(t)$ itself goes to comple
 
 ![The sine-Gordon complex bounce for four values of D: Re z steps between the well and the barrier, Im z has logarithmic spikes at the two jumps, and the path in the z-plane runs along the two vertical lines Re z = 0 and Re z = 2πa through infinity.](/assets/img/sg-complex-bounce.png)
 
-The real part of $x(t)$ is a step function: $0$, then $2\pi a$ for a time $2s_1 = \theta^*$, then $0$. The jump is exactly half a period of $V$ for every $D$: it is not a small-$D$ artefact. The time spent over the barrier is the real part of the separation, and the imaginary part $\pm\pi/\omega$ is what lifts the path off the real line. Which side of each pole the imaginary part spikes to is the choice of which side of the pole the $t$-contour passes, the same choice as the $\pm i\pi$ in the action below; the figure takes the branch with $\operatorname{Im} z \le 0$ throughout, as in the thesis. The conjugate path has the imaginary parts reversed.
+The real part of $x(t)$ is a step function: $0$, then $2\pi a$ for a time $2s_1 = \theta^{\ast}$, then $0$. The jump is exactly half a period of $V$ for every $D$: it is not a small-$D$ artefact. The time spent over the barrier is the real part of the separation, and the imaginary part $\pm\pi/\omega$ is what lifts the path off the real line. Which side of each pole the imaginary part spikes to is the choice of which side of the pole the $t$-contour passes, the same choice as the $\pm i\pi$ in the action below; the figure takes the branch with $\operatorname{Im} z \le 0$ throughout, as in the thesis. The conjugate path has the imaginary parts reversed.
 
 **Why it is nonetheless correct.** Three observations.
 
@@ -251,7 +251,7 @@ $$
 \mathcal V_\pm(\theta) = \pm\,64a^3\,e^{-\omega\theta} + 4D\omega\,\theta ,
 $$
 
-the upper sign for the kink plus kink (the double instanton, II) and the lower for the kink minus kink (the instanton and anti-instanton, IA). The $64a^3$ is four times the single-kink action $16a^3$, and the sign is the sign of the interaction: two kinks repel, a kink and an anti-kink attract. For II, $\mathcal V_+' = 0$ gives $e^{-\omega\theta^*} = D/16a^3$, so $\theta^* = \omega^{-1}\log(16a^3/D)$ and $\mathcal V_+(\theta^*) = 4D + 4D\log(16a^3/D)$, exactly the $O(D)$ terms of $S_{\rm II}$. For IA, $\mathcal V_-' = 0$ needs $e^{-\omega\theta} = -D/16a^3$: the critical points are complex, $\theta = \theta^* \pm i\pi/\omega$, and $\mathcal V_- = 4D + 4D\log(16a^3/D) \pm 4i\pi D$ there, exactly the $O(D)$ terms of $S_{\rm CB}$ including its imaginary part. These are the two separations of §4.
+the upper sign for the kink plus kink (the double instanton, II) and the lower for the kink minus kink (the instanton and anti-instanton, IA). The $64a^3$ is four times the single-kink action $16a^3$, and the sign is the sign of the interaction: two kinks repel, a kink and an anti-kink attract. For II, $\mathcal V_+' = 0$ gives $e^{-\omega\theta^{\ast}} = D/16a^3$, so $\theta^{\ast} = \omega^{-1}\log(16a^3/D)$ and $\mathcal V_+(\theta^{\ast}) = 4D + 4D\log(16a^3/D)$, exactly the $O(D)$ terms of $S_{\rm II}$. For IA, $\mathcal V_-' = 0$ needs $e^{-\omega\theta} = -D/16a^3$: the critical points are complex, $\theta = \theta^{\ast} \pm i\pi/\omega$, and $\mathcal V_- = 4D + 4D\log(16a^3/D) \pm 4i\pi D$ there, exactly the $O(D)$ terms of $S_{\rm CB}$ including its imaginary part. These are the two separations of §4.
 
 The two sectors then differ in one place only. The II integrand
 
@@ -259,7 +259,7 @@ $$
 e^{-\mathcal V_+/4D} = e^{-\omega\theta}\exp\!\Big(-\frac{16a^3}{D}\,e^{-\omega\theta}\Big)
 $$
 
-decays at both ends of the real $\theta$-axis, double-exponentially to the left and exponentially to the right, $\operatorname{Im}\mathcal V_+ = 0$ along it, and $\theta^*$ is a minimum. The real line is already the Lefschetz thimble. With $\xi = e^{-\omega\theta}$,
+decays at both ends of the real $\theta$-axis, double-exponentially to the left and exponentially to the right, $\operatorname{Im}\mathcal V_+ = 0$ along it, and $\theta^{\ast}$ is a minimum. The real line is already the Lefschetz thimble. With $\xi = e^{-\omega\theta}$,
 
 $$
 I^{\rm II}_{\rm QZM} = \int_{\mathbb R} d\theta\, e^{-\mathcal V_+/4D} = \frac{1}{\omega}\int_0^\infty d\xi\, e^{-(16a^3/D)\,\xi} = \frac{1}{\omega}\,\frac{D}{16a^3}\,\Gamma(1),
@@ -271,7 +271,7 @@ $$
 I^{\rm IA}_{\rm QZM} = e^{\mp i\pi}\,\frac{1}{\omega}\,\frac{D}{16a^3}\,\Gamma(1).
 $$
 
-Which sign contributes is fixed by the intersection numbers of the real line with the two dual thimbles, exactly as in [the cubic](/thimble/); the magnitude is the same as in the II sector. Neither integral is Gaussian. The Gaussian estimate at the critical point is $I_{\rm Gauss} = e^{-\mathcal V(\theta^*)/4D}\sqrt{8\pi D/\mathcal V''(\theta^*)} = \dfrac{D}{16a^3}\,\dfrac{\sqrt{2\pi}}{e\,\omega}$, so
+Which sign contributes is fixed by the intersection numbers of the real line with the two dual thimbles, exactly as in [the cubic](/thimble/); the magnitude is the same as in the II sector. Neither integral is Gaussian. The Gaussian estimate at the critical point is $I_{\rm Gauss} = e^{-\mathcal V(\theta^{\ast})/4D}\sqrt{8\pi D/\mathcal V''(\theta^{\ast})} = \dfrac{D}{16a^3}\,\dfrac{\sqrt{2\pi}}{e\,\omega}$, so
 
 $$
 \frac{I_{\rm QZM}}{I_{\rm Gauss}} = \frac{e}{\sqrt{2\pi}}
