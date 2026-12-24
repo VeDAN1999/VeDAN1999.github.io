@@ -66,7 +66,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   color: var(--ink);
 }
 
-.site-header nav { display: flex; gap: 1.25rem; font-size: .95rem; align-items: baseline; }
+.site-header nav { display: flex; gap: 1.6rem; font-size: .95rem; align-items: baseline; }
 .theme-toggle { background: none; border: 0; cursor: pointer; color: var(--muted); font-size: 1rem; padding: 0; line-height: 1; }
 .theme-toggle:hover { color: var(--ink); }
 .site-header nav a { color: var(--muted); }
@@ -142,8 +142,8 @@ th { font-weight: 600; font-size: .85rem; letter-spacing: .03em; text-transform:
 .entry h3 { margin: 0 0 .3rem; }
 .entry .meta { font-size: .85rem; color: var(--muted); margin-bottom: .5rem; }
 .entry p:last-child { margin-bottom: 0; }
-.entry .links { font-size: .9rem; }
-.entry .links a + a::before { content: "·"; color: var(--muted); margin: 0 .5rem; }
+.entry .links { font-size: .9rem; margin-top: .7rem; }
+.entry .links a + a::before { content: "·"; color: var(--muted); margin: 0 .7rem; }
 
 .tag {
   display: inline-block;
@@ -186,14 +186,14 @@ details.solution[open] summary { margin-bottom: .75rem; }
 
 /* Home page: hero wider than the text column, and three flagship cards */
 .breakout, #cb-home { width: min(100vw - 2rem, 58rem); margin-left: 50%; transform: translateX(-50%); }
-.hero-caption { margin-top: -1rem; font-size: .9rem; color: var(--muted); }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.25rem; }
+.hero-caption { margin-top: -.75rem; font-size: .9rem; line-height: 1.6; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: 2.5rem; }
 .card { display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem 1.25rem 1.4rem; border: 1px solid var(--rule); border-radius: 10px; color: var(--ink); transition: border-color .15s ease, transform .15s ease; }
 .card:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-2px); }
 .card-kicker { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .card-title { font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; }
 .card-text { font-size: .92rem; color: var(--muted); line-height: 1.5; }
-.doors { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; }
+.doors { display: flex; flex-wrap: wrap; gap: .6rem 2.2rem; margin-top: 1.75rem; }
 .doors a::after { content: " \2192"; }
 @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }

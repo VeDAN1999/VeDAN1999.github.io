@@ -2,10 +2,9 @@
 
 Source for [danielbaldwin's personal site](https://vedan1999.github.io), built with Jekyll on GitHub Pages.
 
-- `index.md`, `research.md`, `projects.md`, `writing.md`, `maths.md` : the pages
+- `index.md`, `research.md`, `projects.md`, `writing.md` : the pages
 - `_posts/` : write-ups (puzzles, notes). See `_drafts/jane-street-template.md` for the format.
 - `_bounces/` : the complex-bounce calculations, one potential per file, listed on the Research page. `assets/research/bounces_check.py` verifies the closed forms numerically.
-- `_problems/` : problems for students, listed on `/maths/`.
 - `_layouts/`, `assets/css/style.css` : layout and styling
 - `_config.yml` : site settings
 

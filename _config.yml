@@ -28,9 +28,6 @@ exclude:
   - Gemfile.lock
 
 collections:
-  problems:
-    output: true
-    permalink: /maths/problems/:title/
   bounces:
     output: true
     permalink: /research/bounces/:title/
