@@ -5,9 +5,9 @@ title: Daniel Baldwin
 
 <p class="eyebrow">Applied mathematician · Quant consultant</p>
 
-# Daniel Baldwin
+# Real noise, complex paths.
 
-<p class="lede">I study rare events in noisy systems. For a perfectly real process, the path that matters most turns out to live in the complex plane.</p>
+<p class="lede">I'm Daniel Baldwin. I study rare events in noisy systems, where the path that matters most for a perfectly real process turns out to live in the complex plane.</p>
 
 {% include complex-bounce.html id="home" controls="false" %}
 
