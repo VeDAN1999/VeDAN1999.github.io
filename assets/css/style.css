@@ -183,3 +183,17 @@ th { font-weight: 600; font-size: .85rem; letter-spacing: .03em; text-transform:
 details.solution { margin: 1.5rem 0; border: 1px solid var(--rule); border-radius: 8px; padding: .6rem 1rem; }
 details.solution summary { cursor: pointer; font-family: var(--serif); font-size: 1.05rem; color: var(--accent); }
 details.solution[open] summary { margin-bottom: .75rem; }
+
+/* Home page: hero wider than the text column, and three flagship cards */
+.breakout, #cb-home { width: min(100vw - 2rem, 58rem); margin-left: 50%; transform: translateX(-50%); }
+.hero-caption { margin-top: -1rem; font-size: .9rem; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.25rem; }
+.card { display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem 1.25rem 1.4rem; border: 1px solid var(--rule); border-radius: 10px; color: var(--ink); transition: border-color .15s ease, transform .15s ease; }
+.card:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-2px); }
+.card-kicker { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.card-title { font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; }
+.card-text { font-size: .92rem; color: var(--muted); line-height: 1.5; }
+.doors { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; }
+.doors a::after { content: " \2192"; }
+@media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }

@@ -20,7 +20,7 @@ A side story from the fellowship, because it was the highlight: a day spent in C
 
 ## The first few months
 
-Things move quickly here. Really quickly. I joined, spent two weeks in Frankfurt in a brutal heat wave, and was then flown across Europe to my first client, a central bank. Within a month I had finished my first project, moving data out of a legacy system that was being decommissioned into its replacement. I am now reworking that system's permissioning and authentication for fine-grained access control, which means a great deal of C# written by someone who had never touched C# before.
+Things move quickly here. Really quickly. I joined, spent two weeks in Frankfurt in a brutal heat wave, and was then flown across Europe to my first client. Within a month I had finished my first project and started a second, which means a great deal of C# written by someone who had never touched C# before.
 
 The team has been lovely, the learning curve is as steep as anything in the PhD, and the variety is exactly what I wanted. Two things I miss: the fifteen-minute walk to the department, now an hour and a quarter by train, and the rhythm of research, where a hard problem is allowed to take as long as it takes.
 

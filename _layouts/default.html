@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
   <script>
@@ -37,9 +38,6 @@
       <a href="{{ '/research/' | relative_url }}" {% if page.url contains '/research' %}class="active"{% endif %}>Research</a>
       <a href="{{ '/projects/' | relative_url }}" {% if page.url contains '/projects' %}class="active"{% endif %}>Projects</a>
       <a href="{{ '/writing/' | relative_url }}" {% if page.url contains '/writing' %}class="active"{% endif %}>Writing</a>
-      <a href="{{ '/thimble/' | relative_url }}" {% if page.url contains '/thimble' %}class="active"{% endif %}>The error factor</a>
-      <a href="{{ '/maths/' | relative_url }}" {% if page.url contains '/maths' %}class="active"{% endif %}>For students</a>
-      <a href="{{ '/quant/' | relative_url }}" {% if page.url contains '/quant' %}class="active"{% endif %}>Quant prep</a>
       <a href="https://github.com/{{ site.github }}">GitHub</a>
       <button class="theme-toggle" type="button" aria-label="Toggle light mode" title="Toggle light/dark">◐</button>
     </nav>
