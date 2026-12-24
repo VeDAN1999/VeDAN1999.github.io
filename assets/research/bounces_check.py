@@ -97,6 +97,75 @@ def sine_gordon(a=1.0, D=0.05):
     return ok
 
 
+# ------------------------------------------- sine-Gordon: the three saddles as kink pairs
+def sine_gordon_pairs(a=1.0, D=0.05):
+    """The kink is K(u) = 4a arctan(e^u), for which cos(K/2a) = -tanh(u).
+    II:  x = K(w(t+th/2)) + K(w(t-th/2)),            th real,  sinh(w th/2) = 1/delta
+    IA:  z = K(w(t+th/2)) - K(w(t-th/2)),            th -> th + i pi/w   (the complex bounce)
+    RB:  x = 2 pi a - [K(w'(t+th'/2)) - K(w'(t-th'/2))],  th' real, sinh(w' th'/2) = kappa'/delta
+    and in the variable C = cos(x/2a) each is a pair of tanh profiles."""
+    print(f"\n== sine-Gordon as kink pairs   (a={a}, D={D})")
+    delta = np.sqrt(D/(4*a**3)); kap = np.sqrt(1 + delta**2); om = kap*a; kp = np.sqrt(1 - delta**2); omp = kp*a
+    K = lambda u: 4*a*np.arctan(np.exp(u))
+    t = np.linspace(-9, 9, 36001); ok = True
+    th = 2*np.arcsinh(1/delta)/om; thp = 2*np.arcsinh(kp/delta)/omp
+    # II against the closed form of the page (which runs the other way in t)
+    x = K(om*(t + th/2)) + K(om*(t - th/2))
+    c = -delta*np.sinh(om*t)/np.sqrt(1 + delta**2*np.cosh(om*t)**2)
+    e1 = np.abs(np.cos(x/(4*a)) - c).max()
+    C = 1 - kap*(np.tanh(om*(t + th/2)) - np.tanh(om*(t - th/2)))
+    e2 = np.abs(np.cos(x/(2*a)) - C).max()
+    print(f"  II : theta* = {th:.5f} (log(16a^3/D)/omega = {np.log(16*a**3/D)/om:.5f});  kink-sum vs closed form {e1:.1e};  tanh pair {e2:.1e}")
+    ok &= e1 < 1e-12 and e2 < 1e-12
+    # IA: the same pair with theta -> theta + i pi/omega, against the closed form cos(x/4a) = delta cosh/sqrt(delta^2 sinh^2 - 1)
+    thc = th + 1j*np.pi/om
+    z = 4*a*(np.arctan(np.exp(om*(t + thc/2))) - np.arctan(np.exp(om*(t - thc/2))))
+    Cz = np.cos(z/(2*a)); Ccl = 2*(delta**2*np.cosh(om*t)**2/(delta**2*np.sinh(om*t)**2 - 1)) - 1
+    m = np.abs(np.abs(t) - th/2) > 0.05
+    e1 = (np.abs(Cz - Ccl)/np.abs(Ccl))[m].max()
+    C = 1 - kap*(np.tanh(om*(t + thc/2)) - np.tanh(om*(t - thc/2)))
+    Cc = 1 - kap*(1/np.tanh(om*(t + th/2)) - 1/np.tanh(om*(t - th/2)))
+    e2 = (np.abs(C - Ccl)/np.abs(Ccl))[m].max(); e3 = (np.abs(Cc - Ccl)/np.abs(Ccl))[m].max()
+    print(f"  IA : theta = theta* + i pi/omega;  kink-difference vs closed form {e1:.1e};  tanh pair {e2:.1e};  coth pair {e3:.1e};  Re z(0) = {z[len(t)//2].real:.4f}")
+    ok &= e1 < 1e-9 and e2 < 1e-9 and e3 < 1e-9
+    # RB
+    x = 2*np.pi*a - (K(omp*(t + thp/2)) - K(omp*(t - thp/2)))
+    s = delta/np.sqrt(1 - kp**2*np.tanh(omp*t)**2)
+    e1 = np.abs(np.sin(x/(4*a)) - s).max()
+    C = -1 + kp*(np.tanh(omp*(t + thp/2)) - np.tanh(omp*(t - thp/2)))
+    e2 = np.abs(np.cos(x/(2*a)) - C).max()
+    print(f"  RB : theta' = {thp:.5f};  kink pair vs closed form {e1:.1e};  tanh pair {e2:.1e}")
+    ok &= e1 < 1e-12 and e2 < 1e-12
+    return ok
+
+
+def sine_gordon_rate(a=1.0):
+    """Assemble the rate from the action, the determinant and the quasi-zero mode, and compare the
+    resulting hopping with the exact diffusion constant of a particle in a periodic potential,
+    D_eff = D / (<e^{V/D}> <e^{-V/D}>) = D / I0(4a^3/D)^2   (Lifson and Jackson)."""
+    from scipy.special import ive
+    from scipy.integrate import quad
+    print(f"\n== sine-Gordon: the assembled rate   (a={a})")
+    ok = True
+    for D in (0.5, 0.3, 0.2, 0.1):
+        sp = np.sqrt(1 + D/(4*a**3)); S = 32*a**3*sp + 4*D*np.log((sp + 1)/(sp - 1))          # action without -HT
+        det = D/(16*np.sqrt(a)*(4*a**3 + D)**2.5)                                              # (1/<x'|x'>) det'/det0
+        om = a*sp; qzm_exact = D/(16*a**3*om)                                                  # int exp(-V_+/4D) dtheta
+        thst = np.log(16*a**3/D)/om; Vst = 4*D + 4*D*np.log(16*a**3/D)
+        qzm_gauss = np.exp(-Vst/(4*D))*np.sqrt(2*np.pi*4*D/(4*D*om**2))
+        gam = (1/np.sqrt(4*np.pi*D))*det**-0.5*np.exp(-S/(4*D))*(qzm_exact/qzm_gauss)
+        kram = a/(2*np.pi)*np.exp(-8*a**3/D)
+        z = 4*a**3/D; L = 4*np.pi*a
+        Deff_exact = D/(ive(0, z)**2*np.exp(2*z))
+        # the same thing from the mean first-passage time out of (-L, L): tau = L^2 / (2 D_eff)
+        inner = lambda x: quad(lambda y: np.exp(-(-4*a**3*np.cos(y/(2*a)) + 4*a**3)/D), 0, x)[0]
+        tau = quad(lambda x: np.exp((-4*a**3*np.cos(x/(2*a)) - 4*a**3)/D)*inner(x), 0, L, limit=200)[0]/D*np.exp(8*a**3/D)
+        print(f"  D={D}:  assembled/Kramers = {gam/kram:.5f};  I_QZM/I_Gauss = {qzm_exact/qzm_gauss:.5f} (e/sqrt(2 pi) = {np.e/np.sqrt(2*np.pi):.5f});"
+              f"  exact D_eff / (Gamma_K L^2) = {Deff_exact/(kram*L*L):.5f} (1 - D/16a^3 = {1 - D/(16*a**3):.5f});  MFPT check {L*L/(2*tau)/Deff_exact:.6f}")
+        ok &= abs(qzm_exact/qzm_gauss - np.e/np.sqrt(2*np.pi)) < 1e-12 and abs(L*L/(2*tau)/Deff_exact - 1) < 1e-6
+    return ok
+
+
 if __name__ == "__main__":
-    ok = cubic() & sine_gordon()
+    ok = cubic() & sine_gordon() & sine_gordon_pairs() & sine_gordon_rate()
     print("\nOK" if ok else "\nMISMATCH")

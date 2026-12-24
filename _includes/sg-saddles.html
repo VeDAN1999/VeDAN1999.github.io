@@ -1,0 +1,95 @@
+<div class="sg3 breakout" id="sg3">
+  <div class="sg3-grid">
+    <figure class="sg3-card"><div class="sg3-title"><span class="sg3-num">1</span> Double instanton</div><canvas data-case="II"></canvas><figcaption>Real path over the barrier to the next well. Two kinks that repel. <strong>Rate +Γ</strong>.</figcaption></figure>
+    <figure class="sg3-card"><div class="sg3-title"><span class="sg3-num">2</span> Complex bounce</div><canvas data-case="IA"></canvas><figcaption>Instanton, then anti-instanton. It leaves the real line, passes through infinity twice and returns to the same well. <strong>Rate −Γ</strong>.</figcaption></figure>
+    <figure class="sg3-card"><div class="sg3-title"><span class="sg3-num">3</span> Real bounce</div><canvas data-case="RB"></canvas><figcaption>Real, but it starts and ends on the barrier and has an unstable direction. <strong>No rate without D&nbsp;→&nbsp;−D</strong>.</figcaption></figure>
+  </div>
+  <div class="sg3-bar">
+    <span class="sg3-readout">D = <span class="sg3-D">0.050</span></span>
+    <input class="sg3-slider" type="range" min="0" max="1000" value="620" aria-label="Noise strength D">
+    <button class="sg3-play" type="button" aria-label="Pause">❚❚</button>
+    <span class="sg3-hint">height above the curve shows |Im x|</span>
+  </div>
+</div>
+<style>
+.sg3 { margin-top: 1.75rem; margin-bottom: 2rem; --sg-re: #ffa160; --sg-im: #5fd6e8; --sg-panel: #000; --sg-ink: #f2efe8; --sg-muted: #a8a49a; --sg-rule: #3a3833; }
+:root[data-theme="light"] .sg3 { --sg-re: #b5461a; --sg-im: #1f7a8c; --sg-panel: var(--code-bg); --sg-ink: var(--ink); --sg-muted: var(--muted); --sg-rule: var(--rule); }
+.sg3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.sg3-card { margin: 0; background: var(--sg-panel); border-radius: 8px; padding: .7rem .7rem .8rem; }
+.sg3-title { font-family: var(--serif); font-size: 1.02rem; color: var(--sg-ink); margin-bottom: .4rem; }
+.sg3-num { display: inline-block; width: 1.35em; height: 1.35em; line-height: 1.35em; text-align: center; border-radius: 50%; border: 1px solid var(--sg-re); color: var(--sg-re); font-size: .8em; margin-right: .35em; font-family: var(--sans); }
+.sg3-card canvas { display: block; width: 100%; aspect-ratio: 4 / 3; }
+.sg3-card figcaption { font-size: .8rem; line-height: 1.45; color: var(--sg-muted); margin-top: .5rem; }
+.sg3-card figcaption strong { color: var(--sg-ink); font-weight: 600; }
+.sg3-bar { display: flex; align-items: center; gap: .9rem; margin-top: .7rem; font-family: var(--mono); font-size: .8rem; color: var(--muted); flex-wrap: wrap; }
+.sg3-readout { color: var(--ink); min-width: 6.5em; }
+.sg3-slider { flex: 1; min-width: 8rem; accent-color: var(--accent); }
+.sg3-play { background: none; border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); cursor: pointer; padding: .1rem .5rem; font-size: .8rem; }
+.sg3-hint { font-family: var(--sans); }
+@media (max-width: 760px) { .sg3-grid { grid-template-columns: 1fr; } .sg3-card canvas { aspect-ratio: 2 / 1; } }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('sg3'); if (!root) return;
+  var canvases = root.querySelectorAll('canvas'), slider = root.querySelector('.sg3-slider'), readD = root.querySelector('.sg3-D'), playBtn = root.querySelector('.sg3-play');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var playing = !reduce, phase = 0, last = null, PERIOD = 7.5, HOLD = 0.9;
+  var PI = Math.PI, XMIN = -1.5 * PI, XMAX = 5.5 * PI, CAP = 7;
+  function Dval() { var u = slider.value / 1000; return Math.pow(10, -4 + 3.7 * u); }
+  function params() {
+    var D = Dval(), d = Math.sqrt(D / 4), k = Math.sqrt(1 + d * d), kp = Math.sqrt(Math.max(1 - d * d, 1e-9));
+    var th = 2 * Math.asinh(1 / d) / k, thp = 2 * Math.asinh(kp / d) / kp;
+    return { D: D, d: d, k: k, kp: kp, th: th, thp: thp, T: Math.max(th, thp) / 2 + 5.5 };
+  }
+  function pathAt(c, t, p) {
+    if (c === 'II') return { re: 4 * (Math.atan(Math.exp(p.k * (t + p.th / 2))) + Math.atan(Math.exp(p.k * (t - p.th / 2)))), im: 0 };
+    if (c === 'RB') return { re: 2 * PI - 4 * (Math.atan(Math.exp(p.kp * (t + p.thp / 2))) - Math.atan(Math.exp(p.kp * (t - p.thp / 2)))), im: 0 };
+    var q = p.k / (p.d * Math.cosh(p.k * t)), r = Math.min(q, 1 / q);
+    return { re: q > 1 ? 2 * PI : 0, im: r > 1 - 1e-9 ? 99 : 4 * Math.atanh(r) };
+  }
+  function css(name) { return getComputedStyle(root).getPropertyValue(name).trim(); }
+  function draw(cv, t, p) {
+    var dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    var re = css('--sg-re'), im = css('--sg-im'), ink = css('--sg-ink'), muted = css('--sg-muted'), rule = css('--sg-rule'), c = cv.getAttribute('data-case');
+    var base = h * 0.84, amp = h * 0.19, head = base - amp - 6;
+    function X(x) { return (x - XMIN) / (XMAX - XMIN) * w; }
+    function Yv(x) { return base + amp * Math.cos(x / 2) * 0.999 - amp; }
+    function Y(pt) { return Yv(pt.re) - Math.min(pt.im, CAP * 1.6) / CAP * head; }
+    g.lineWidth = 1.6; g.strokeStyle = ink; g.beginPath();
+    for (var i = 0; i <= 240; i++) { var x = XMIN + (XMAX - XMIN) * i / 240; if (i) g.lineTo(X(x), Yv(x)); else g.moveTo(X(x), Yv(x)); }
+    g.stroke();
+    g.font = '11px ' + (css('--sans') || 'sans-serif'); g.fillStyle = muted; g.textAlign = 'center';
+    g.fillText('well', X(0), base + 15); g.fillText('barrier', X(2 * PI), base - 2 * amp - 7 + (c === 'IA' ? 0 : 0)); g.fillText('well', X(4 * PI), base + 15);
+    if (c === 'IA') {
+      g.setLineDash([3, 4]); g.strokeStyle = rule; g.lineWidth = 1;
+      [0, 2 * PI].forEach(function (x0) { g.beginPath(); g.moveTo(X(x0), Yv(x0)); g.lineTo(X(x0), 0); g.stroke(); });
+      g.setLineDash([]); g.fillStyle = muted; g.textAlign = 'left'; g.fillText('Im x → ∞', 6, 13);
+    }
+    var N = 260, prev = null; g.lineWidth = 2.2; g.strokeStyle = c === 'IA' ? im : re; g.beginPath();
+    for (var j = 0; j <= N; j++) {
+      var tj = -p.T + (t + p.T) * j / N, pt = pathAt(c, tj, p), px = X(pt.re), py = Y(pt);
+      if (prev === null || Math.abs(pt.re - prev) > 1) g.moveTo(px, py); else g.lineTo(px, py);
+      prev = pt.re;
+    }
+    g.stroke();
+    var now = pathAt(c, t, p), bx = X(now.re), by = Y(now);
+    if (by > -8) { g.fillStyle = re; g.shadowColor = re; g.shadowBlur = 10; g.beginPath(); g.arc(bx, by, 5.5, 0, 2 * PI); g.fill(); g.shadowBlur = 0; }
+    var f = (t + p.T) / (2 * p.T); g.fillStyle = rule; g.fillRect(0, h - 3, w, 3); g.fillStyle = re; g.fillRect(0, h - 3, w * f, 3);
+  }
+  function frame(ts) {
+    if (last === null) last = ts; var dt = (ts - last) / 1000; last = ts;
+    if (playing) phase = (phase + dt / (PERIOD + HOLD)) % 1;
+    render(); requestAnimationFrame(frame);
+  }
+  function render() {
+    var p = params(), u = Math.min(phase * (PERIOD + HOLD) / PERIOD, 1), t = -p.T + 2 * p.T * u;
+    readD.textContent = p.D < 0.01 ? p.D.toExponential(1) : p.D.toFixed(3);
+    for (var i = 0; i < canvases.length; i++) draw(canvases[i], t, p);
+  }
+  playBtn.addEventListener('click', function () { playing = !playing; playBtn.textContent = playing ? '❚❚' : '▶'; playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play'); });
+  if (reduce) { phase = 0.5; playBtn.textContent = '▶'; }
+  requestAnimationFrame(frame);
+})();
+</script>
